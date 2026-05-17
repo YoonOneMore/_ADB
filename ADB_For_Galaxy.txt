@@ -1,0 +1,17 @@
+% 기기가 잘 연결됐는지 확인(Power shell)
+.\adb devices
+
+% 기기가 잘 연결됐는지 확인(cmd)
+c:\adb
+adb devices
+
+% 카메라 무음 (cmd)
+adb shell settings put system csc_pref_camera_forced_shuttersound_key 0
+
+
+% 배터리 효율(Power Shell)
+.\adb shell dumpsys battery
+
+% 배터리 효율(cmd)
+adb shell dumpsys battery | findstr /i "mSavedBatteryAsoc mSavedBatteryBsoh"	% 배터리 %
+adb shell dumpsys battery | findstr /i "mSavedBatteryUsage DischargeLevelData"	% 사이클/100 해줘야함
